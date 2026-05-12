@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="300" height="200" viewBox="0 0 300 200">
+
+  <!-- T1: script tag in SVG -->
+  <script type="text/javascript">
+    console.log('[SVG-T1] script in SVG executed — origin: ' + window.origin);
+    console.log('[SVG-T1] cookie: ' + document.cookie);
+  </script>
+
+  <!-- T2: event handler on element -->
+  <rect width="300" height="200" fill="#f0f0f0"
+        onload="console.log('[SVG-T2] rect onload executed')"/>
+
+  <!-- T3: animate element -->
+  <text x="10" y="30" font-size="16">SVG Test</text>
+  <animate attributeName="x" from="0" to="0" dur="0.01s"
+           onend="console.log('[SVG-T3] animate onend executed')"/>
+
+  <!-- T4: foreignObject (HTML inside SVG) -->
+  <foreignObject width="280" height="80" x="10" y="50">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <img src="x" onerror="console.log('[SVG-T4] foreignObject img onerror — origin: ' + window.origin)"/>
+    </div>
+  </foreignObject>
+
+  <!-- T5: xlink:href javascript -->
+  <a xlink:href="javascript:console.log('[SVG-T5] xlink:href javascript executed')">
+    <text x="10" y="160" font-size="14" fill="blue">Click: xlink:href js test</text>
+  </a>
+
+  <!-- T6: use href -->
+  <text x="10" y="190" font-size="12" fill="gray">SVG Security Test — observe DevTools console</text>
+</svg>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>CSP Check</title></head>
+<body>
+<script>
+// Dump all security-relevant info visible from preview context
+const info = {
+  origin: window.origin,
+  href: location.href,
+  protocol: location.protocol,
+  host: location.host,
+  cookie: document.cookie,
+  referrer: document.referrer,
+  csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || 'no meta CSP',
+};
+
+console.log('[CSP-CHECK] Context info:');
+Object.entries(info).forEach(([k, v]) => console.log('  ' + k + ': ' + v));
+
+// Check what APIs are available
+const apis = ['localStorage', 'sessionStorage', 'indexedDB', 'caches', 'serviceWorker', 'BroadcastChannel'];
+apis.forEach(api => {
+  console.log('[API] ' + api + ': ' + (api in window ? 'AVAILABLE' : 'blocked'));
+});
+</script>
+</body>
+</html>
